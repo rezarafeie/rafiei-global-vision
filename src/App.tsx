@@ -14,6 +14,10 @@ import BlackFriday from "./pages/BlackFriday";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import RefundPolicy from "./pages/RefundPolicy";
+import SiteLayout from "./components/site/SiteLayout";
+import HomeV2 from "./pages/v2/Home";
+import ProductsV2 from "./pages/v2/Products";
+import { sitePath } from "./data/siteRoutes";
 import AuthLayout from "./layouts/AuthLayout";
 import MainLayout from "./layouts/MainLayout";
 
@@ -43,6 +47,17 @@ const App = () => (
                 <Route path="/refund" element={<RefundPolicy />} />
               </Route>
               
+              {/* Redesigned site, shown next to the current one until it replaces it */}
+              <Route element={<SiteLayout />}>
+                <Route path={sitePath("/")} element={<HomeV2 />} />
+                <Route path={sitePath("/products")} element={<ProductsV2 />} />
+                <Route path={sitePath("/about")} element={<About />} />
+                <Route path={sitePath("/contact")} element={<Contact />} />
+                <Route path={sitePath("/privacy")} element={<div className="english-only"><PrivacyPolicy /></div>} />
+                <Route path={sitePath("/terms")} element={<div className="english-only"><TermsAndConditions /></div>} />
+                <Route path={sitePath("/refund")} element={<div className="english-only"><RefundPolicy /></div>} />
+              </Route>
+
               {/* Auth routes - will be protected once we implement auth */}
               <Route element={<AuthLayout />}>
                 {/* These routes will be added once we implement auth */}

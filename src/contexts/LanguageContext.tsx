@@ -1,7 +1,7 @@
 
 import React, { createContext, useState, useContext, ReactNode } from 'react';
 
-type Language = 'en' | 'fa' | 'ar' | 'tr';
+export type Language = 'en' | 'fa' | 'ar' | 'tr';
 
 type LanguageContextType = {
   language: Language;
