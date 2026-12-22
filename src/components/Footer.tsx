@@ -63,12 +63,12 @@ const Footer = () => {
   ];
 
   return (
-    <footer className={`relative bg-background border-t ${isRTL ? 'rtl text-right font-vazir' : 'ltr text-left'}`}>
-      <div className="container mx-auto px-6 py-16">
+    <footer className={`relative border-t bg-background ${isRTL ? 'rtl text-right font-vazir' : 'ltr text-left'}`}>
+      <div className="site-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* About */}
           <div>
-            <div className={`flex items-center gap-3 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-lg">R</span>
               </div>
@@ -79,7 +79,7 @@ const Footer = () => {
             </div>
             <div className="space-y-4">
               <div>
-                <div className={`flex items-start gap-2 mb-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="flex items-start gap-2 mb-3">
                   <Building className="flex-shrink-0 h-4 w-4 text-primary mt-1" />
                   <div>
                     <p className="text-foreground font-medium">Rafiei Group</p>
@@ -88,14 +88,14 @@ const Footer = () => {
               </div>
               
               <div className="space-y-3">
-                <div className={`flex items-start gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="flex items-start gap-2">
                   <MapPin className="flex-shrink-0 h-4 w-4 text-primary mt-1" />
                   <div>
-                    <p className="text-muted-foreground text-sm">35 Richford Grove</p>
+                    <p className="text-muted-foreground text-sm"><bdi>35 Richford Grove</bdi></p>
                     <p className="text-muted-foreground text-sm">Birmingham B33 0NJ, UK</p>
                   </div>
                 </div>
-                <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="flex items-center gap-2">
                   <Mail className="flex-shrink-0 h-4 w-4 text-primary" />
                   <a 
                     href="mailto:contact@rafiei.co" 
@@ -104,12 +104,13 @@ const Footer = () => {
                     contact@rafiei.co
                   </a>
                 </div>
-                <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                   </svg>
                   <a 
-                    href="tel:+447476681270" 
+                    href="tel:+447476681270"
+                    dir="ltr"
                     className="text-primary hover:text-primary/80 transition-colors text-sm"
                   >
                     +44 7476 681270
@@ -127,15 +128,16 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { label: t('nav.home'), href: '/' },
+                { label: t('nav.products'), href: '/products' },
                 { label: t('nav.about'), href: '/about' },
                 { label: t('nav.contact'), href: '/contact' }
               ].map((item) => (
                 <li key={item.href}>
                   <Link 
                     to={item.href} 
-                    className={`text-muted-foreground hover:text-primary transition-all duration-200 flex items-center group ${isRTL ? 'flex-row-reverse' : ''}`}
+                    className="text-muted-foreground hover:text-primary transition-all duration-200 flex items-center group"
                   >
-                    <span className={`w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity ${isRTL ? 'ml-3' : 'mr-3'}`}></span>
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity me-3"></span>
                     {item.label}
                   </Link>
                 </li>
@@ -144,7 +146,7 @@ const Footer = () => {
             
             {/* Theme & Language */}
             <div className="mt-8">
-              <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+              <div className="flex items-center gap-2">
                 {/* Theme Toggle */}
                 <Button 
                   variant="ghost" 
@@ -196,23 +198,23 @@ const Footer = () => {
             <div className="space-y-4">
               <Link 
                 to="/privacy" 
-                className={`text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group ${isRTL ? 'flex-row-reverse' : ''}`}
+                className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group"
               >
-                <span className={`w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity ${isRTL ? 'ml-3' : 'mr-3'}`}></span>
+                <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity me-3"></span>
                 {txt.privacyPolicy}
               </Link>
               <Link 
                 to="/terms" 
-                className={`text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group ${isRTL ? 'flex-row-reverse' : ''}`}
+                className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group"
               >
-                <span className={`w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity ${isRTL ? 'ml-3' : 'mr-3'}`}></span>
+                <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity me-3"></span>
                 {txt.termsAndConditions}
               </Link>
               <Link 
                 to="/refund" 
-                className={`text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group ${isRTL ? 'flex-row-reverse' : ''}`}
+                className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center group"
               >
-                <span className={`w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity ${isRTL ? 'ml-3' : 'mr-3'}`}></span>
+                <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity me-3"></span>
                 {txt.refundPolicy}
               </Link>
             </div>
@@ -220,7 +222,7 @@ const Footer = () => {
             {/* Social Links */}
             <div className="mt-8">
               <h4 className="text-sm font-semibold text-foreground mb-4">{txt.followUs}</h4>
-              <div className={`flex gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+              <div className="flex gap-3">
                 {socialLinks.map((social) => (
                   <a 
                     key={social.name}
@@ -237,7 +239,7 @@ const Footer = () => {
             </div>
 
             {/* Enamad Trust Seal */}
-            <div className={`mt-8 flex ${isRTL ? 'justify-end' : 'justify-start'}`}>
+            <div className="mt-8 flex justify-start">
               <a
                 referrerPolicy="origin"
                 target="_blank"
@@ -260,7 +262,7 @@ const Footer = () => {
         
         <Separator className="my-8" />
         
-        <div className={`flex flex-col md:flex-row justify-between items-center gap-4 ${isRTL ? 'md:flex-row-reverse' : ''}`}>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
             {t('footer.copyright')}
           </p>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
@@ -26,31 +26,29 @@ const Navigation = () => {
 
   const navItems = [
     { label: t('nav.home'), href: '/' },
+    { label: t('nav.products'), href: '/products' },
     { label: t('nav.about'), href: '/about' },
     { label: t('nav.contact'), href: '/contact' },
   ];
 
-  const getLanguageName = (lang: string) => {
-    const names: Record<string, string> = {
-      en: 'English',
-      fa: 'فارسی',
-      ar: 'العربية',
-      tr: 'Türkçe',
-    };
-    return names[lang] || 'English';
-  };
+  const labels = {
+    en: { language: 'Change language', theme: 'Change theme', menu: 'Menu' },
+    fa: { language: 'تغییر زبان', theme: 'تغییر حالت روشن و تیره', menu: 'منو' },
+    ar: { language: 'تغيير اللغة', theme: 'تغيير المظهر', menu: 'القائمة' },
+    tr: { language: 'Dili değiştir', theme: 'Temayı değiştir', menu: 'Menü' },
+  }[language];
 
   const isRTL = language === 'fa' || language === 'ar';
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-2xl border-b border-white/10 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
-      <nav className={`container mx-auto px-6 py-5 flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background">
+      <nav className="site-container flex h-20 items-center justify-between gap-6">
         <div className="flex items-center">
-          <Link to="/" className={`group flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-primary/50 transition-all duration-300">
+          <Link to="/" className="group flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary">
               <span className="text-white font-bold text-lg">R</span>
             </div>
-            <span className={`text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent ${isRTL ? 'font-vazir' : 'font-display'}`}>
+            <span className={`text-xl font-extrabold ${isRTL ? 'font-vazir' : 'font-display'}`}>
               {language === 'en' || language === 'tr' ? 'Rafiei Group' : 
                language === 'fa' ? 'گروه رفیعی' : 'مجموعة رفيعي'}
             </span>
@@ -58,28 +56,33 @@ const Navigation = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <div className={`hidden md:flex items-center gap-8 ${isRTL ? 'flex-row-reverse' : ''}`}>
-          <div className={`flex items-center gap-8 ${isRTL ? 'flex-row-reverse' : ''}`}>
+        <div className="hidden md:flex items-center gap-4 lg:gap-8">
+          <div className="flex items-center gap-5 lg:gap-8">
             {navItems.map((item) => (
-              <Link
+              <NavLink
                 key={item.href}
                 to={item.href}
-                className="relative text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 group whitespace-nowrap"
+                end={item.href === '/'}
+                className={({ isActive }) =>
+                  `focus-ring whitespace-nowrap rounded-lg px-1 py-2 text-[15px] font-medium transition-colors hover:text-foreground ${
+                    isActive ? 'text-foreground underline decoration-primary decoration-[3px] underline-offset-8' : 'text-muted-foreground'
+                  }`
+                }
               >
                 {item.label}
-                <span className={`absolute -bottom-1 w-0 h-0.5 bg-gradient-to-r from-primary to-primary/50 transition-all duration-300 group-hover:w-full ${isRTL ? 'right-0' : 'left-0'}`}></span>
-              </Link>
+              </NavLink>
             ))}
           </div>
 
-          <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className="flex items-center gap-1">
             {/* Language Switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button 
                   variant="ghost" 
-                  size="icon" 
-                  className="rounded-full w-10 h-10 bg-muted/50 backdrop-blur-sm border border-border/50 hover:bg-accent hover:scale-105 transition-all duration-200"
+                  size="icon"
+                  aria-label={labels.language}
+                  className="h-11 w-11 rounded-xl hover:bg-muted"
                 >
                   <Globe className="h-4 w-4" />
                 </Button>
@@ -103,9 +106,10 @@ const Navigation = () => {
             {/* Theme Toggle */}
             <Button 
               variant="ghost" 
-              size="icon" 
+              size="icon"
+              aria-label={labels.theme}
               onClick={toggleTheme}
-              className="rounded-full w-10 h-10 bg-muted/50 backdrop-blur-sm border border-border/50 hover:bg-accent hover:scale-105 transition-all duration-200"
+              className="h-11 w-11 rounded-xl hover:bg-muted"
             >
               {theme === 'dark' ? 
                 <Sun className="h-4 w-4 text-amber-500" /> : 
@@ -116,12 +120,13 @@ const Navigation = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+        <div className="md:hidden flex items-center gap-2">
           <Button 
             variant="ghost" 
-            size="icon" 
+            size="icon"
+            aria-label={labels.theme}
             onClick={toggleTheme}
-            className="rounded-full w-10 h-10 bg-muted/50 backdrop-blur-sm border border-border/50"
+            className="h-11 w-11 rounded-xl hover:bg-muted"
           >
             {theme === 'dark' ? 
               <Sun className="h-4 w-4 text-amber-500" /> : 
@@ -134,8 +139,9 @@ const Navigation = () => {
             <DropdownMenuTrigger asChild>
               <Button 
                 variant="ghost" 
-                size="icon" 
-                className="rounded-full w-10 h-10 bg-muted/50 backdrop-blur-sm border border-border/50"
+                size="icon"
+                aria-label={labels.language}
+                className="h-11 w-11 rounded-xl hover:bg-muted"
               >
                 <Globe className="h-4 w-4" />
               </Button>
@@ -158,9 +164,11 @@ const Navigation = () => {
 
           <Button 
             variant="ghost" 
-            size="icon" 
+            size="icon"
+            aria-label={labels.menu}
+            aria-expanded={isMenuOpen}
             onClick={toggleMenu}
-            className="rounded-full w-10 h-10 bg-muted/50 backdrop-blur-sm border border-border/50"
+            className="h-11 w-11 rounded-xl hover:bg-muted"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -169,13 +177,13 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute w-full bg-background/60 backdrop-blur-2xl border-t border-white/10 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div className="md:hidden absolute w-full border-y border-border bg-background">
           <div className="container mx-auto px-6 py-6 space-y-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-all duration-200"
+                className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-all duration-200"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.label}
