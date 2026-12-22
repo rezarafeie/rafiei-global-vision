@@ -1,7 +1,7 @@
 
-import React, { createContext, useState, useContext, ReactNode } from 'react';
+import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 
-type Language = 'en' | 'fa' | 'ar' | 'tr';
+export type Language = 'en' | 'fa' | 'ar' | 'tr';
 
 type LanguageContextType = {
   language: Language;
@@ -15,6 +15,7 @@ export const translations = {
   en: {
     // Navigation
     'nav.home': 'Home',
+    'nav.products': 'Products',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.login': 'Login',
@@ -84,11 +85,12 @@ export const translations = {
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Terms',
     'footer.sitemap': 'Sitemap',
-    'footer.copyright': '© 2025 Rafiei Group. All rights reserved.',
+    'footer.copyright': '© 2026 Rafiei Group. All rights reserved.',
   },
   fa: {
     // Navigation
     'nav.home': 'خانه',
+    'nav.products': 'محصولات',
     'nav.about': 'درباره ما',
     'nav.contact': 'تماس با ما',
     'nav.login': 'ورود',
@@ -158,11 +160,12 @@ export const translations = {
     'footer.privacy': 'سیاست حفظ حریم خصوصی',
     'footer.terms': 'شرایط استفاده',
     'footer.sitemap': 'نقشه سایت',
-    'footer.copyright': '© ۱۴۰۴ گروه رفیعی. تمامی حقوق محفوظ است.',
+    'footer.copyright': '© ۱۴۰۵ گروه رفیعی. تمامی حقوق محفوظ است.',
   },
   ar: {
     // Navigation
     'nav.home': 'الرئيسية',
+    'nav.products': 'المنتجات',
     'nav.about': 'عن المجموعة',
     'nav.contact': 'اتصل بنا',
     'nav.login': 'تسجيل الدخول',
@@ -232,11 +235,12 @@ export const translations = {
     'footer.privacy': 'سياسة الخصوصية',
     'footer.terms': 'الشروط والأحكام',
     'footer.sitemap': 'خريطة الموقع',
-    'footer.copyright': '© 2025 مجموعة رفيعي. جميع الحقوق محفوظة.',
+    'footer.copyright': '© 2026 مجموعة رفيعي. جميع الحقوق محفوظة.',
   },
   tr: {
     // Navigation
     'nav.home': 'Ana Sayfa',
+    'nav.products': 'Ürünler',
     'nav.about': 'Hakkımızda',
     'nav.contact': 'İletişim',
     'nav.login': 'Giriş',
@@ -306,12 +310,40 @@ export const translations = {
     'footer.privacy': 'Gizlilik Politikası',
     'footer.terms': 'Şartlar',
     'footer.sitemap': 'Site Haritası',
-    'footer.copyright': '© 2025 Rafiei Group. Tüm hakları saklıdır.',
+    'footer.copyright': '© 2026 Rafiei Group. Tüm hakları saklıdır.',
   }
 };
 
+const LANGUAGES: Language[] = ['en', 'fa', 'ar', 'tr'];
+
+/** The visitor's earlier choice, then the browser's language, then English. */
+const getInitialLanguage = (): Language => {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem('language');
+  } catch {
+    // Storage can be unavailable in private browsing.
+  }
+  const candidates = [saved, ...(navigator.languages ?? [navigator.language])];
+  for (const candidate of candidates) {
+    const match = LANGUAGES.find((code) => candidate?.toLowerCase().split('-')[0] === code);
+    if (match) return match;
+  }
+  return 'en';
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'fa' || language === 'ar' ? 'rtl' : 'ltr';
+    try {
+      localStorage.setItem('language', language);
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+  }, [language]);
 
   const t = (key: string): string => {
     return translations[language][key as keyof typeof translations[typeof language]] || key;

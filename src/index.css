@@ -1,25 +1,23 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @font-face {
   font-family: 'Vazirmatn';
-  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  src: url('./assets/fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 @font-face {
-  font-family: 'Vazirmatn';
-  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
+  font-family: 'Onest';
+  src: url('./assets/fonts/onest-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200F-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Vazirmatn';
-  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
+  font-family: 'Onest';
+  src: url('./assets/fonts/onest-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
 }
 
 @tailwind base;
@@ -34,7 +32,7 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 217 91% 60%;
+    --primary: 222 89% 54%;
     --primary-foreground: 0 0% 98%;
     --primary-glow: 217 91% 70%;
     --secondary: 240 4.8% 95.9%;
@@ -47,9 +45,26 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 217 91% 60%;
+    --ring: 222 89% 54%;
     --radius: 1rem;
     
+    /* Product families: one flat colour each, with its text and detail colours */
+    --family-create: 12 100% 63%;
+    --family-create-ink: 222 47% 9%;
+    --family-create-detail: 0 0% 100%;
+    --family-business: 222 89% 54%;
+    --family-business-ink: 0 0% 100%;
+    --family-business-detail: 44 100% 62%;
+    --family-learn: 44 100% 60%;
+    --family-learn-ink: 222 47% 9%;
+    --family-learn-detail: 222 89% 50%;
+    --family-life: 150 52% 52%;
+    --family-life-ink: 222 47% 9%;
+    --family-life-detail: 0 0% 100%;
+    --family-connect: 224 42% 17%;
+    --family-connect-ink: 0 0% 100%;
+    --family-connect-detail: 12 100% 66%;
+
     /* Business-specific colors */
     --academy-primary: 45 100% 51%;
     --academy-secondary: 38 90% 45%;
@@ -64,6 +79,7 @@
   }
 
   .dark {
+    --family-connect: 224 36% 30%;
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
     --card: 240 10% 8%;
@@ -104,6 +120,7 @@
   
   html {
     @apply scroll-smooth;
+    scroll-padding-top: 5.5rem;
   }
   
   body {
@@ -113,6 +130,61 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight font-bold;
+  }
+}
+
+@layer components {
+  .family-create {
+    --family: var(--family-create);
+    --family-ink: var(--family-create-ink);
+    --family-detail: var(--family-create-detail);
+  }
+  .family-business {
+    --family: var(--family-business);
+    --family-ink: var(--family-business-ink);
+    --family-detail: var(--family-business-detail);
+  }
+  .family-learn {
+    --family: var(--family-learn);
+    --family-ink: var(--family-learn-ink);
+    --family-detail: var(--family-learn-detail);
+  }
+  .family-life {
+    --family: var(--family-life);
+    --family-ink: var(--family-life-ink);
+    --family-detail: var(--family-life-detail);
+  }
+  .family-connect {
+    --family: var(--family-connect);
+    --family-ink: var(--family-connect-ink);
+    --family-detail: var(--family-connect-detail);
+  }
+
+  /* A field in the product family's own colour. Needs a family-* class on it or above it. */
+  .family-field {
+    background-color: hsl(var(--family));
+    color: hsl(var(--family-ink));
+  }
+
+  .site-container {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-8;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wall-tile {
+      animation: wall-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+  }
+
+  @keyframes wall-in {
+    from {
+      transform: scale(0.86);
+      opacity: 0;
+    }
   }
 }
 
@@ -130,11 +202,11 @@
   }
   
   .font-vazir {
-    font-family: 'Vazirmatn', 'Inter', sans-serif;
+    font-family: 'Vazirmatn', 'Onest', Tahoma, sans-serif;
   }
   
   .font-display {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Onest', 'Vazirmatn', sans-serif;
     font-weight: 700;
   }
   
@@ -160,5 +232,5 @@
   max-width: 100%;
   margin: 0;
   padding: 0;
-  text-align: left;
+  text-align: start;
 }

@@ -20,10 +20,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Poppins', 'sans-serif'],
-        vazir: ['Vazirmatn', 'sans-serif'],
-        iransans: ['iransans', 'Tahoma', 'Arial', 'sans-serif'],
+        sans: ['Onest', 'Vazirmatn', 'sans-serif'],
+        display: ['Onest', 'Vazirmatn', 'sans-serif'],
+        vazir: ['Vazirmatn', 'Onest', 'Tahoma', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',

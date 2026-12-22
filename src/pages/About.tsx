@@ -214,25 +214,25 @@ const About = () => {
       { value: '282K+', label: 'Personal Audience' },
       { value: '30K+', label: 'Academy Students' },
       { value: '11K+', label: 'AI School Learners' },
-      { value: '18+', label: 'Digital Products' }
+      { value: '23', label: 'Digital Products' }
     ],
     fa: [
       { value: '+۲۸۲ هزار', label: 'مخاطب شخصی' },
       { value: '+۳۰ هزار', label: 'دانشجوی آکادمی' },
       { value: '+۱۱ هزار', label: 'یادگیرنده مدرسه هوش مصنوعی' },
-      { value: '+۱۸', label: 'محصول دیجیتال' }
+      { value: '۲۳', label: 'محصول دیجیتال' }
     ],
     ar: [
       { value: '+282 ألف', label: 'الجمهور الشخصي' },
       { value: '+30 ألف', label: 'طلاب الأكاديمية' },
       { value: '+11 ألف', label: 'متعلمو مدرسة الذكاء الاصطناعي' },
-      { value: '+18', label: 'منتج رقمي' }
+      { value: '23', label: 'منتج رقمي' }
     ],
     tr: [
       { value: '282B+', label: 'Kişisel Kitle' },
       { value: '30B+', label: 'Akademi Öğrencisi' },
       { value: '11B+', label: 'Yapay Zeka Okulu Öğrencisi' },
-      { value: '18+', label: 'Dijital Ürün' }
+      { value: '23', label: 'Dijital Ürün' }
     ]
   };
 
@@ -409,6 +409,11 @@ const About = () => {
   // Build the ecosystem showcase directly from the central product list (BRAND.products)
   // so it always stays in sync with the full portfolio.
   const productCategoryMap: Record<string, string> = {
+    'editorgpt': 'ai',
+    'directgpt': 'ai',
+    'rafiei-one': 'infrastructure',
+    'assessment-center': 'education',
+    'rafiei-messenger': 'education',
     'rafiei-cloud': 'infrastructure',
     'rafiei-builder': 'infrastructure',
     'rafiei-studio': 'infrastructure',
