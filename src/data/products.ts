@@ -256,10 +256,10 @@ export const PRODUCTS: Product[] = [
     name: 'Boundless Network',
     url: 'https://bnets.co',
     description: {
-      en: 'Borderless smart network with more than 20 worldwide locations in one service',
-      fa: 'شبکه هوشمند و بدون مرز، با بیش از ۲۰ موقعیت در سراسر دنیا در یک سرویس',
-      ar: 'شبكة ذكية بلا حدود مع أكثر من 20 موقعًا عالميًا في خدمة واحدة',
-      tr: 'Tek bir hizmette 20\'den fazla dünya çapında konuma sahip sınırsız akıllı ağ',
+      en: 'Build websites and apps, make video and images, and run the backend behind them, all with AI',
+      fa: 'سایت و اپ، ویدیو و عکس، و بک‌اند را با هوش مصنوعی بسازید؛ هر کدام با ابزار خودش',
+      ar: 'أنشئ المواقع والتطبيقات والفيديو والصور والخدمات الخلفية بالذكاء الاصطناعي، لكل منها أداته',
+      tr: 'Web sitesi ve uygulama, video ve görsel, arka uç: hepsi yapay zekâ ile, her biri kendi aracıyla',
     },
   },
   {

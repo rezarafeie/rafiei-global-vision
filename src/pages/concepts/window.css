@@ -1,0 +1,483 @@
+/* Direction 3: scroll through the group's mark and into its products. Black and white, so the only colour comes from the products. */
+.wn {
+  --latin: 'Google Sans Variable';
+  --soft: #5c5c5c;
+  --line: #e2e2e0;
+  --panel: #f3f3f1;
+}
+.wn h2 {
+  font-size: clamp(32px, 4.6vw, 60px);
+}
+.wn-opening {
+  height: 300vh;
+}
+.wn-opening-pinned {
+  position: sticky;
+  top: 64px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  height: calc(100svh - 64px);
+  padding: 16px var(--gutter) 88px;
+  overflow: hidden;
+}
+/* The point the page travels through sits inside the mark's lower stroke. */
+.wn-zoom {
+  --z: clamp(0, var(--p, 0) * 1.55, 1);
+  align-self: center;
+  grid-row: 1;
+  width: min(66vw, 62svh, 620px);
+  color: var(--brand);
+  transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 70));
+  transform-origin: 27.5% 36.2%;
+}
+.wn-first {
+  grid-row: 2;
+  text-align: center;
+  opacity: calc(1 - var(--p, 0) * 6);
+}
+.wn-first h1 {
+  font-size: clamp(38px, 6.4vw, 84px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.wn-first p {
+  color: var(--soft);
+  font-size: 20px;
+}
+.wn-inside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  max-width: 20em;
+  margin: auto;
+  padding-inline: 20px;
+  color: #fff;
+  font-size: clamp(30px, 4.6vw, 60px);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  opacity: clamp(0, (var(--p, 0) - 0.52) * 7, 1);
+}
+html[lang='en'] .wn-inside {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.wn-views-pinned {
+  position: sticky;
+  top: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 48px;
+  height: calc(100svh - 64px);
+  padding-inline: var(--gutter) 0;
+  background: var(--brand);
+  color: #fff;
+  overflow: hidden;
+  transition: background-color 0.6s, color 0.6s;
+}
+/* The first product is dark, like the mark the reader has just come through. */
+.wn-views-pinned:not([data-view='editorgpt']) {
+  background: #e9eef3;
+  color: var(--ink);
+}
+.wn-views-pinned[data-view='eatfit'] {
+  background: #ecefe0;
+}
+.wn-views-pinned[data-view='boundless-network'] {
+  background: #ececec;
+}
+.wn-words {
+  display: grid;
+}
+.wn-words article {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.wn-words [data-active='true'] {
+  opacity: 1;
+  transition: opacity 0.4s 0.2s;
+}
+.wn-words h2 {
+  font-size: clamp(30px, 3.7vw, 52px);
+}
+.wn-name {
+  margin-bottom: 8px;
+  opacity: 0.7;
+  font-size: 20px;
+  font-weight: 700;
+}
+.wn-words ul {
+  margin-top: 24px;
+  font-size: 19px;
+}
+.wn-words li {
+  padding-block: 8px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.wn-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: 28px;
+  padding-inline: 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff !important;
+}
+[data-view='editorgpt'] .wn-button {
+  background: #fff;
+  color: var(--ink) !important;
+}
+.wn-device {
+  position: relative;
+  height: 76%;
+}
+.wn-screens {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.4s;
+}
+.wn-screens[data-state='next'] {
+  opacity: 0;
+  transform: translateY(36%);
+}
+.wn-screens[data-state='past'] {
+  opacity: 0;
+  transform: translateY(-22%) scale(0.94);
+}
+.wn-wide {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35);
+}
+.wn-phone {
+  position: absolute;
+  inset-block-end: -6%;
+  inset-inline-end: 7%;
+  width: auto;
+  height: 74%;
+  border: 8px solid #0d0d0d;
+  border-radius: 36px;
+  box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
+}
+.wn-dots {
+  position: absolute;
+  bottom: 76px;
+  inset-inline-start: calc(var(--gutter) - 8px);
+  display: flex;
+}
+.wn-dots button {
+  padding: 18px 6px;
+}
+.wn-dots button::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  background: currentColor;
+  opacity: 0.3;
+  transition: width 0.3s, background-color 0.3s;
+}
+.wn-dots [aria-current]::before {
+  width: 36px;
+  opacity: 1;
+}
+
+.wn-products {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 128px var(--gutter);
+}
+.wn-products-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.wn-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 420px);
+  height: 60px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+.wn-search:focus-within {
+  box-shadow: 0 0 0 2px var(--brand);
+}
+.cx .wn-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+}
+.wn-search input::placeholder {
+  color: var(--soft);
+}
+.wn-none {
+  padding-block: 48px;
+}
+.wn-family {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  padding-block: 56px;
+  border-top: 1px solid var(--line);
+}
+.wn-family > div {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+}
+.wn-family h3 {
+  color: var(--brand);
+  font-size: 30px;
+}
+.wn-family > div p {
+  color: var(--soft);
+}
+.wn-family ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.wn-family li a {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  margin-inline: -20px 0;
+  padding: 16px 20px;
+  border-radius: 24px;
+  transition: background-color 0.2s;
+}
+.wn-family li a:hover {
+  background: var(--panel);
+}
+.wn-family strong {
+  font-size: 21px;
+}
+.wn-family bdi {
+  color: var(--soft);
+  font-size: 14px;
+}
+.wn-family bdi {
+  justify-self: start;
+}
+.wn-family li span {
+  margin-top: 6px;
+  line-height: 1.75;
+}
+
+.wn-story {
+  padding: 112px max(var(--gutter), calc((100vw - 1160px) / 2));
+  background: var(--panel);
+}
+.wn-founder {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+/* The portrait sits in the same leaning shape as the mark. */
+.wn-founder img {
+  border-radius: 32px 170px 32px 170px;
+}
+.wn-role {
+  color: var(--brand);
+  font-weight: 700;
+}
+.wn-founder p:last-child {
+  margin-top: 20px;
+  font-size: 21px;
+}
+.wn-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 80px;
+}
+.wn-numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.wn-numbers dd {
+  color: var(--brand);
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.wn-numbers dt {
+  color: var(--soft);
+}
+.wn-years {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 128px var(--gutter);
+}
+.wn-years ol {
+  margin-top: 40px;
+}
+.wn-years li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: baseline;
+  gap: 48px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.wn-years b {
+  color: var(--brand);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.wn-years h3 {
+  font-size: 24px;
+}
+.wn-years li p {
+  color: var(--soft);
+}
+.wn-contact {
+  position: relative;
+  padding: 144px max(var(--gutter), calc((100vw - 1160px) / 2));
+  background: var(--brand);
+  color: #fff;
+  overflow: hidden;
+}
+.wn-contact-mark {
+  position: absolute;
+  inset-block-start: -12%;
+  inset-inline-end: -8%;
+  width: min(70vw, 860px);
+  color: #242424;
+}
+.wn-contact > :not(svg) {
+  position: relative;
+}
+.wn-contact h2 {
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 800;
+}
+.wn-contact div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 32px 48px;
+}
+.wn-contact div a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  padding-inline: 30px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand);
+  font-size: 19px;
+}
+
+@media (max-width: 820px) {
+  .wn-first p {
+    font-size: 17px;
+  }
+  .wn-views-pinned {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0 0;
+  }
+  .wn-words {
+    padding-inline: 20px;
+  }
+  .wn-words ul {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .wn-words li {
+    padding-block: 4px;
+  }
+  .wn-button {
+    min-height: 48px;
+    margin-top: 16px;
+  }
+  .wn-device {
+    height: 100%;
+  }
+  .wn-screens {
+    padding-inline: 20px;
+  }
+  .wn-wide {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+  .wn-phone {
+    inset: 24% auto auto 32px;
+    width: 38%;
+    height: auto;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+  .wn-dots {
+    display: none;
+  }
+  .wn-products,
+  .wn-years {
+    padding-block: 88px;
+  }
+  .wn-family {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 40px;
+  }
+  .wn-family > div {
+    position: static;
+  }
+  .wn-family ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .wn-family li a {
+    margin-inline: 0;
+    padding: 12px 0;
+  }
+  .wn-story {
+    padding-block: 72px;
+  }
+  .wn-founder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .wn-founder img {
+    width: 240px;
+    border-radius: 24px 120px 24px 120px;
+  }
+  .wn-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 48px;
+  }
+  .wn-years li {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .wn-years b {
+    font-size: 28px;
+  }
+  .wn-contact {
+    padding-block: 104px;
+  }
+}
