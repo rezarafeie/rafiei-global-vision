@@ -1,0 +1,297 @@
+@font-face {
+  font-family: 'Doran';
+  src: url('../../assets/fonts/DoranNoEn-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('../../assets/fonts/DoranNoEn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('../../assets/fonts/DoranNoEn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('../../assets/fonts/DoranNoEn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('../../assets/fonts/DoranNoEn-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Variable';
+  src: url('../../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200F-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist Variable';
+  src: url('../../assets/fonts/geist-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  src: url('../../assets/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200F-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  src: url('../../assets/fonts/source-serif-4-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Google Sans Variable';
+  src: url('../../assets/fonts/google-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200F-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans Variable';
+  src: url('../../assets/fonts/google-sans-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+
+/* Shared frame of the homepage directions. Each direction sets the variables and its own sections. */
+html.concept {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+html.concept body {
+  overflow-x: clip;
+}
+html.concept #root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+.cx {
+  --latin: 'Geist Variable';
+  --latin-heading: var(--latin);
+  --brand: #0d0d0d;
+  --bg: #fff;
+  --ink: #0d0d0d;
+  --soft: #5d5d5d;
+  --line: #e6e6e6;
+  --panel: #f4f4f4;
+  --gutter: max(20px, 4vw);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Doran', var(--latin), 'Vazirmatn Variable', Tahoma, sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+html[lang='en'] .cx,
+.cx :lang(en) {
+  font-family: var(--latin), system-ui, sans-serif;
+  line-height: 1.6;
+}
+html[lang='en'] .cx :lang(fa) {
+  font-family: 'Doran', sans-serif;
+}
+.cx :where(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+html[lang='en'] .cx :where(h1, h2, h3) {
+  font-family: var(--latin-heading), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.cx p {
+  text-wrap: pretty;
+}
+.cx a {
+  color: inherit;
+}
+.cx :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.cx-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.cx-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding-inline: var(--gutter);
+  background: var(--header, var(--bg));
+  color: var(--header-ink, var(--ink));
+}
+.cx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cx-brand-mark {
+  width: 30px;
+  color: var(--header-mark, var(--brand));
+}
+.cx-nav {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.cx-nav a,
+.cx-language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  transition: background-color 0.2s;
+}
+.cx-nav a:hover,
+.cx-language:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.cx-footer {
+  padding: 56px var(--gutter) 104px;
+  border-top: 1px solid var(--line);
+}
+.cx-footer-top,
+.cx-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.cx-footer-mark {
+  width: 72px;
+  color: var(--brand);
+}
+.cx-social {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 16px 48px;
+}
+.cx-social a {
+  display: grid;
+  justify-items: start;
+  line-height: 1.5;
+}
+.cx-social a:hover bdi {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cx-social span,
+.cx-footer-end {
+  color: var(--soft);
+  font-size: 14px;
+}
+.cx-footer-end {
+  margin-top: 48px;
+}
+
+/* Only for the review: moves between the proposed directions. */
+.cx-switch {
+  position: fixed;
+  z-index: 40;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: #fff;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+  transform: translateX(-50%);
+}
+.cx-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cx-switch a[aria-current] {
+  background: #fff;
+  color: #0d0d0d;
+}
+
+@media (max-width: 640px) {
+  .cx {
+    font-size: 16px;
+  }
+  .cx-header {
+    gap: 2px;
+    padding-inline: 16px 8px;
+  }
+  .cx-brand {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .cx-brand-mark {
+    width: 26px;
+  }
+  .cx-nav a {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  .cx-nav a[href='#story'] {
+    display: none;
+  }
+  .cx-language {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  .cx-social {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.concept {
+    scroll-behavior: auto;
+  }
+  .cx *,
+  .cx *::before,
+  .cx *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
